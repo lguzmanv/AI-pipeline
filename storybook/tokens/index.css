@@ -1,0 +1,617 @@
+/* ============================================================
+   Design Tokens
+   Gray 100 dark theme + gradient accents
+   ============================================================ */
+
+@layer base, components, utilities;
+@import './utilities.css';
+
+@layer base {
+  :root {
+    /* ── Surfaces (IBM Carbon Gray 100) ── */
+    --z-bg:             #161616;
+    --z-bg-hover:       #212121;
+    --z-layer-01:       #262626;
+    --z-layer-02:       #393939;
+    --z-surface:        #262626;
+    --z-overlay:        rgba(0, 0, 0, 0.5);
+
+    /* ── Borders ── */
+    --z-border-subtle:  #393939;
+    --z-border-strong:  #6f6f6f;
+
+    /* ── Text ── */
+    --z-text-primary:   #f4f4f4;
+    --z-text-secondary: #c6c6c6;
+    --z-text-helper:    #8d8d8d;
+    --z-text-placeholder: #6f6f6f;
+
+    /* ── IBM Blue Scale (interactive) ── */
+    --z-blue-10: #edf5ff;
+    --z-blue-20: #d0e2ff;
+    --z-blue-30: #a6c8ff;
+    --z-blue-40: #78a9ff;
+    --z-blue-50: #4589ff;
+    --z-blue-60: #0f62fe;
+    --z-blue-70: #0043ce;
+    --z-blue-80: #002d9c;
+    --z-interactive: #4589ff;
+
+    /* ── Status Colors ── */
+    --z-success:       #42be65;
+    --z-success-hover: #24a148;
+    --z-error:         #fa4d56;
+    --z-error-hover:   #da1e28;
+    --z-warning:       #f1c21b;
+    --z-info:          #4589ff;
+
+    /* ── Semantic Status Tokens (dark-theme: translucent bg, bright text, vivid border) ── */
+    --z-status-success-bg:     rgba(34, 197, 94, 0.12);
+    --z-status-success-text:   #4ade80;
+    --z-status-success-border: #22c55e;
+
+    --z-status-info-bg:        rgba(59, 130, 246, 0.12);
+    --z-status-info-text:      #60a5fa;
+    --z-status-info-border:    #3b82f6;
+
+    --z-status-warning-bg:     rgba(245, 158, 11, 0.12);
+    --z-status-warning-text:   #fbbf24;
+    --z-status-warning-border: #f59e0b;
+
+    --z-status-danger-bg:      rgba(239, 68, 68, 0.12);
+    --z-status-danger-text:    #f87171;
+    --z-status-danger-border:  #ef4444;
+
+    --z-status-neutral-bg:     rgba(148, 163, 184, 0.1);
+    --z-status-neutral-text:   #94a3b8;
+    --z-status-neutral-border: #64748b;
+
+    --z-status-loading-bg:     rgba(139, 92, 246, 0.12);
+    --z-status-loading-text:   #a78bfa;
+    --z-status-loading-border: #8b5cf6;
+
+    /* ── Interactive Tokens ── */
+    --z-interactive-primary:       #3b82f6;
+    --z-interactive-primary-hover: #2563eb;
+    --z-interactive-danger:        #f87171;
+    --z-interactive-danger-bg:     rgba(239, 68, 68, 0.1);
+
+    /* ── Accent (indigo) ── */
+    --z-accent:        #6366f1;
+    --z-accent-hover:  #4f46e5;
+
+    /* ── Extended Palette ── */
+    --z-purple-40: #be95ff;
+    --z-purple-50: #a56eff;
+    --z-purple-60: #8a3ffc;
+    --z-teal-40:   #08bdba;
+    --z-teal-50:   #009d9a;
+
+    /* ── Gradients ── */
+    --z-gradient-purple:     linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+    --z-gradient-blue:       linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    --z-gradient-green:      linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+    --z-gradient-orange-red: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+    --z-gradient-pink:       linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    --z-gradient-teal:       linear-gradient(135deg, #14b8a6 0%, #6366f1 100%);
+
+    /* ── Typography ── */
+    --z-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --z-font-mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+
+    --z-text-2xs:  0.625rem;   /* 10px */
+    --z-text-xs:   0.6875rem;  /* 11px */
+    --z-text-sm:   0.75rem;    /* 12px */
+    --z-text-base: 0.875rem;   /* 14px */
+    --z-text-lg:   1rem;       /* 16px */
+    --z-text-xl:   1.25rem;    /* 20px */
+    --z-text-2xl:  1.5rem;     /* 24px */
+
+    --z-weight-normal:   400;
+    --z-weight-medium:   500;
+    --z-weight-semibold: 600;
+    --z-weight-bold:     700;
+
+    --z-leading-tight:   1.125;
+    --z-leading-normal:  1.375;
+    --z-leading-relaxed: 1.5;
+
+    --z-tracking-tight:  0;
+    --z-tracking-normal: 0.16px;
+    --z-tracking-wide:   0.32px;
+
+    /* ── Spacing (2x Grid - extended for high density) ── */
+    /* Base scale: multiples of 2px mini-unit */
+    --z-space-01: 0.125rem;  /* 2px  */
+    --z-space-02: 0.25rem;   /* 4px  */
+    --z-space-03: 0.5rem;    /* 8px  */
+    --z-space-04: 0.75rem;   /* 12px */
+    --z-space-05: 1rem;      /* 16px */
+    --z-space-06: 1.5rem;    /* 24px */
+    --z-space-07: 2rem;      /* 32px */
+    --z-space-08: 2.5rem;    /* 40px */
+    --z-space-09: 3rem;      /* 48px */
+    --z-space-10: 4rem;      /* 64px */
+    --z-space-11: 5rem;      /* 80px */
+    --z-space-12: 6rem;      /* 96px */
+
+    /* Sub-grid: 1px increments for high-density / compact UI */
+    --z-space-px:  1px;
+    --z-space-0h:  0.1875rem; /* 3px  */
+    --z-space-1h:  0.375rem;  /* 6px  */
+    --z-space-2h:  0.625rem;  /* 10px */
+
+    /* ── Layout Grid ── */
+    /* Column counts per breakpoint */
+    --z-grid-columns-sm:  4;
+    --z-grid-columns-md:  8;
+    --z-grid-columns-lg:  16;
+    /* Gutters — standard / condensed / narrow */
+    --z-grid-gutter:           2rem;     /* 32px — standard */
+    --z-grid-gutter-condensed: 1rem;     /* 16px — high density */
+    --z-grid-gutter-narrow:    1px;      /* 1px  — maximum density */
+    /* Margins per breakpoint */
+    --z-grid-margin-sm:  1rem;    /* 16px  */
+    --z-grid-margin-md:  1.5rem;  /* 24px  */
+    --z-grid-margin-lg:  2rem;    /* 32px  */
+    --z-grid-margin-xl:  2.5rem;  /* 40px  */
+
+    /* ── Density Variants (component sizing) ── */
+    /* Row heights: compact < condensed < normal */
+    --z-row-height-compact:    1.5rem;   /* 24px — tight grids, slide-out rows */
+    --z-row-height-condensed:  2rem;     /* 32px — compact tables, nav items */
+    --z-row-height-normal:     2.5rem;   /* 40px — standard rows */
+    --z-row-height-tall:       3rem;     /* 48px — spacious rows, header */
+    /* Touch targets (WCAG minimum = 24px, recommended = 44px) */
+    --z-touch-min:   1.5rem;   /* 24px — minimum accessible target */
+    --z-touch-compact: 2rem;   /* 32px — compact interactive elements */
+    --z-touch-normal:  2.75rem; /* 44px — recommended touch target */
+    /* Header heights */
+    --z-header-compact:   2rem;     /* 32px — dense toolbars */
+    --z-header-normal:    3rem;     /* 48px — standard shell header */
+    /* Slide-out widths */
+    --z-slideout-sm:  20rem;   /* 320px — narrow panels */
+    --z-slideout-md:  23.75rem; /* 380px — default sessions panel */
+    --z-slideout-lg:  30rem;   /* 480px — wide panels */
+
+    /* ── Border Radius ── */
+    --z-radius-none: 0;
+    --z-radius-sm:   2px;
+    --z-radius-md:   4px;
+    --z-radius-lg:   8px;
+    --z-radius-xl:   12px;
+    --z-radius-full: 50%;
+
+    /* ── Shadows ── */
+    --z-shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.05);
+    --z-shadow-md:   0 2px 8px rgba(0, 0, 0, 0.08);
+    --z-shadow-lg:   0 4px 16px rgba(0, 0, 0, 0.12);
+    --z-shadow-xl:   0 8px 24px rgba(0, 0, 0, 0.15);
+    --z-shadow-glow-accent: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    --z-shadow-glow-success: 0 0 4px #42be65;
+
+    /* ── Transitions ── */
+    --z-transition-fast: 0.15s ease;
+    --z-transition-base: 0.2s ease-out;
+    --z-transition-slow: 0.3s ease;
+
+    /* ── Z-Index ── */
+    --z-index-dropdown: 40;
+    --z-index-popover:  50;
+    --z-index-sticky:   100;
+    --z-index-tooltip:  200;
+    --z-index-modal:    1000;
+
+    /* ── Popover / Dark Surface ── */
+    --z-popover-bg:     #262626;
+    --z-popover-border: #525252;
+
+    /* ════════════════════════════════════════════════════════════════
+       Legacy Compatibility Aliases
+       Maps unprefixed tokens to canonical --z-* tokens.
+       TODO: Remove after all component CSS is rewritten to --z-*.
+       ════════════════════════════════════════════════════════════════ */
+
+    /* ── Colors (legacy --color-* → --z-*) ── */
+    --color-bg:              var(--z-bg);
+    --color-bg-alt:          var(--z-bg-hover);
+    --color-surface:         var(--z-surface);
+    --color-surface-alt:     var(--z-layer-02);
+    --color-border:          var(--z-border-strong);
+    --color-border-light:    var(--z-border-subtle);
+    --color-text:            var(--z-text-primary);
+    --color-text-primary:    var(--z-text-primary);
+    --color-text-secondary:  var(--z-text-secondary);
+    --color-text-heading:    var(--z-text-primary);
+    --color-text-muted:      var(--z-text-helper);
+    --color-text-hint:       var(--z-text-placeholder);
+    --color-primary:         var(--z-interactive);
+    --color-primary-hover:   var(--z-blue-60);
+    --color-primary-light:   rgba(69, 137, 255, 0.1);
+
+    /* Status colors */
+    --color-success:         var(--z-success);
+    --color-success-bg:      rgba(66, 190, 101, 0.1);
+    --color-success-text:    var(--z-success);
+    --color-error:           var(--z-error);
+    --color-error-bg:        rgba(250, 77, 86, 0.1);
+    --color-error-text:      var(--z-error);
+    --color-error-light:     #ff8389;
+    --color-error-dark:      var(--z-error-hover);
+    --color-warning:         var(--z-warning);
+    --color-warning-bg:      rgba(241, 194, 27, 0.1);
+    --color-warning-text:    var(--z-warning);
+    --color-info:            var(--z-info);
+    --color-info-bg:         rgba(69, 137, 255, 0.1);
+    --color-info-text:       var(--z-info);
+
+    /* Popover colors */
+    --color-popover-bg:      var(--z-popover-bg);
+    --color-popover-text:    var(--z-text-primary);
+    --color-popover-accent:  var(--z-accent);
+    --color-popover-border:  var(--z-popover-border);
+    --color-popover-key:     var(--z-text-secondary);
+
+    /* ── Typography (legacy unprefixed → --z-*) ── */
+    --text-2xs:   var(--z-text-2xs);
+    --text-xs:    var(--z-text-xs);
+    --text-sm:    var(--z-text-sm);
+    --text-base:  var(--z-text-base);
+    --text-md:    var(--z-text-base);  /* no separate md in --z-* scale */
+    --text-lg:    var(--z-text-lg);
+    --text-xl:    var(--z-text-xl);
+    --text-2xl:   var(--z-text-2xl);
+    --font-sans:  var(--z-font-sans);
+    --font-mono:  var(--z-font-mono);
+    --weight-normal:   var(--z-weight-normal);
+    --weight-medium:   var(--z-weight-medium);
+    --weight-semibold: var(--z-weight-semibold);
+    --weight-bold:     var(--z-weight-bold);
+
+    /* ── Spacing (Tailwind-style → IBM 2px grid values) ── */
+    --space-0-5:  var(--z-space-01);  /* 2px  */
+    --space-1:    var(--z-space-02);  /* 4px  */
+    --space-1-5:  var(--z-space-1h);  /* 6px  */
+    --space-2:    var(--z-space-03);  /* 8px  */
+    --space-2-5:  var(--z-space-2h);  /* 10px */
+    --space-3:    var(--z-space-04);  /* 12px */
+    --space-3-5:  0.875rem;           /* 14px — no exact --z-* match */
+    --space-4:    var(--z-space-05);  /* 16px */
+    --space-5:    1.25rem;            /* 20px — no exact --z-* match */
+    --space-6:    var(--z-space-06);  /* 24px */
+    --space-8:    var(--z-space-07);  /* 32px */
+
+    /* ── Border radius (legacy unprefixed → --z-*) ── */
+    --radius-xs:   1px;
+    --radius-sm:   var(--z-radius-sm);
+    --radius-md:   var(--z-radius-md);
+    --radius-lg:   var(--z-radius-lg);
+    --radius-xl:   var(--z-radius-xl);
+    --radius-2xl:  16px;
+    --radius-3xl:  24px;
+    --radius-full: var(--z-radius-full);
+
+    /* ── Shadows (legacy unprefixed → --z-*) ── */
+    --shadow-xs:      0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm:      var(--z-shadow-sm);
+    --shadow-md:      var(--z-shadow-md);
+    --shadow-lg:      var(--z-shadow-lg);
+    --shadow-popover: var(--z-shadow-xl);
+
+    /* ── Transitions (legacy unprefixed → --z-*) ── */
+    --transition-fast: var(--z-transition-fast);
+    --transition-base: var(--z-transition-base);
+    --transition-slow: var(--z-transition-slow);
+  }
+
+  body {
+    font-family: var(--z-font-sans);
+    font-size: var(--z-text-base);
+    line-height: var(--z-leading-relaxed);
+    letter-spacing: var(--z-tracking-normal);
+    background: var(--z-bg);
+    color: var(--z-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--z-font-mono);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--z-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--z-border-subtle); border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--z-border-strong); }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--z-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── IBM Productive Typography Classes ── */
+@layer components {
+  .z-heading-01 {
+    font-size: var(--z-text-base);
+    font-weight: var(--z-weight-semibold);
+    line-height: 1.125rem;
+    letter-spacing: var(--z-tracking-normal);
+  }
+  .z-heading-02 {
+    font-size: var(--z-text-lg);
+    font-weight: var(--z-weight-semibold);
+    line-height: var(--z-leading-normal);
+    letter-spacing: var(--z-tracking-tight);
+  }
+  .z-heading-03 {
+    font-size: var(--z-text-xl);
+    font-weight: var(--z-weight-normal);
+    line-height: 1.625rem;
+    letter-spacing: var(--z-tracking-tight);
+  }
+  .z-label {
+    font-size: var(--z-text-sm);
+    font-weight: var(--z-weight-normal);
+    line-height: 1rem;
+    letter-spacing: var(--z-tracking-wide);
+  }
+  .z-body {
+    font-size: var(--z-text-base);
+    font-weight: var(--z-weight-normal);
+    line-height: 1.25rem;
+    letter-spacing: var(--z-tracking-normal);
+  }
+
+  /* ── Gradient Text ── */
+  .z-gradient-text-purple {
+    background: var(--z-gradient-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .z-gradient-text-blue {
+    background: var(--z-gradient-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .z-gradient-text-green {
+    background: var(--z-gradient-green);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Typography Aliases (compat) ── */
+  .text-productive-heading-01 { font-size: var(--z-text-base); font-weight: var(--z-weight-semibold); line-height: 1.125rem; letter-spacing: var(--z-tracking-normal); }
+  .text-productive-heading-02 { font-size: var(--z-text-lg);   font-weight: var(--z-weight-semibold); line-height: var(--z-leading-normal); letter-spacing: var(--z-tracking-tight); }
+  .text-productive-heading-03 { font-size: var(--z-text-xl);   font-weight: var(--z-weight-normal);   line-height: 1.625rem; letter-spacing: var(--z-tracking-tight); }
+  .text-label-01 { font-size: var(--z-text-sm);   font-weight: var(--z-weight-normal); line-height: 1rem;    letter-spacing: var(--z-tracking-wide); }
+  .text-body-01  { font-size: var(--z-text-base); font-weight: var(--z-weight-normal); line-height: 1.25rem; letter-spacing: var(--z-tracking-normal); }
+
+  /* ── Gradient Border (pseudo-element technique) ── */
+  .z-gradient-border {
+    position: relative;
+  }
+  .z-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: var(--z-gradient-purple);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* ── Workflow Input Glow ── */
+  .z-workflow-input-glow {
+    background: var(--z-layer-01);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    transition: all var(--z-transition-base);
+  }
+  .z-workflow-input-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 50%, #06b6d4 100%);
+    z-index: -1;
+    opacity: 0.5;
+    transition: opacity var(--z-transition-base);
+  }
+  .z-workflow-input-glow:focus-within::before { opacity: 1; }
+  .z-workflow-input-glow:focus-within {
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.3), 0 0 60px rgba(59, 130, 246, 0.2);
+  }
+
+  /* ── Agent Card ── */
+  .z-agent-card {
+    background: var(--z-layer-01);
+    border: 1px solid var(--z-border-subtle);
+    transition: all var(--z-transition-base);
+    position: relative;
+    overflow: hidden;
+  }
+  .z-agent-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--z-gradient-purple);
+    opacity: 0;
+    transition: opacity var(--z-transition-base);
+  }
+  .z-agent-card:hover {
+    border-color: transparent;
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.5), 0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+  .z-agent-card:hover::before { opacity: 1; }
+
+  /* ── Stats Card ── */
+  .z-stats-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .z-stats-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--z-gradient-blue);
+  }
+  .z-stats-card.variant-success::after { background: var(--z-gradient-green); }
+  .z-stats-card.variant-warning::after { background: var(--z-gradient-orange-red); }
+  .z-stats-card.variant-purple::after { background: var(--z-gradient-purple); }
+
+  /* ── Chart Card Backgrounds ── */
+  .z-chart-card-blue   { background: linear-gradient(180deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%); }
+  .z-chart-card-purple { background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%); }
+  .z-chart-card-teal   { background: linear-gradient(180deg, rgba(20, 184, 166, 0.1) 0%, transparent 100%); }
+  .z-chart-card-green  { background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%); }
+
+  /* ── Suggestion Buttons ── */
+  .z-suggestion-security {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+  .z-suggestion-security:hover {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+  }
+  .z-suggestion-operations {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+  .z-suggestion-operations:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  }
+  .z-suggestion-compliance {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+    border-color: rgba(139, 92, 246, 0.3);
+  }
+  .z-suggestion-compliance:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+  }
+  .z-suggestion-performance {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+  .z-suggestion-performance:hover {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(20, 184, 166, 0.2) 100%);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+
+  /* ── Model Badges ── */
+  .z-badge-qwen {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #67e8f9;
+  }
+  .z-badge-llama {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #c4b5fd;
+  }
+  .z-badge-gpt {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(20, 184, 166, 0.2) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+  }
+
+  /* ── Hero Gradient ── */
+  .z-hero-gradient {
+    background: radial-gradient(ellipse at top, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+  }
+}
+
+/* ── Layout Grid Utilities ── */
+@layer components {
+  /* Responsive CSS grid using layout tokens */
+  .z-grid {
+    display: grid;
+    gap: var(--z-grid-gutter);
+    padding-inline: var(--z-grid-margin-sm);
+  }
+  .z-grid--condensed { gap: var(--z-grid-gutter-condensed); }
+  .z-grid--narrow    { gap: var(--z-grid-gutter-narrow); }
+
+  @media (min-width: 672px)  { .z-grid { padding-inline: var(--z-grid-margin-md); } }
+  @media (min-width: 1056px) { .z-grid { padding-inline: var(--z-grid-margin-lg); } }
+  @media (min-width: 1312px) { .z-grid { padding-inline: var(--z-grid-margin-xl); } }
+
+  /* Column spans: 4-col (sm) → 8-col (md) → 16-col (lg) */
+  .z-grid-4  { grid-template-columns: repeat(4, 1fr); }
+  .z-grid-8  { grid-template-columns: repeat(8, 1fr); }
+  .z-grid-16 { grid-template-columns: repeat(16, 1fr); }
+
+  @media (max-width: 671px) {
+    .z-grid-responsive { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 672px) and (max-width: 1055px) {
+    .z-grid-responsive { grid-template-columns: repeat(8, 1fr); }
+  }
+  @media (min-width: 1056px) {
+    .z-grid-responsive { grid-template-columns: repeat(16, 1fr); }
+  }
+
+  /* Density modifiers for lists, tables, slide-out rows */
+  .z-density-compact   { --z-row-h: var(--z-row-height-compact); }
+  .z-density-condensed { --z-row-h: var(--z-row-height-condensed); }
+  .z-density-normal    { --z-row-h: var(--z-row-height-normal); }
+  .z-density-tall      { --z-row-h: var(--z-row-height-tall); }
+
+  .z-row {
+    min-height: var(--z-row-h, var(--z-row-height-normal));
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ── Animations ── */
+@layer utilities {
+  @keyframes z-pulse-status {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .z-status-pulse {
+    animation: z-pulse-status 2s ease-in-out infinite;
+  }
+
+  @keyframes z-gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .z-gradient-animate {
+    background-size: 200% 200%;
+    animation: z-gradient-shift 3s ease infinite;
+  }
+
+  @keyframes z-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .z-fade-in {
+    animation: z-fade-in 0.15s ease-out;
+  }
+
+  /* Popover variant (centered + translateY) */
+  @keyframes z-fade-in-popover {
+    from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  .z-fade-in-popover {
+    animation: z-fade-in-popover 0.15s ease-out;
+  }
+}
